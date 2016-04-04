@@ -1,73 +1,69 @@
-########################## A G R I C U L T U R A L    M A C H I N E R Y #######################################
+#  A G R I C U L T U R A L        M A C H I N E R Y 
 
-##### PART I: AGRICULTURAL MACHINERY 07 MARCH 2016 (YET, COMTRADE DATA FOIR 2015 ARE ABOUT 35%)  ##############
+## PART I: AGRICULTURAL MACHINERY 07 MARCH 2016 (YET, COMTRADE DATA FOIR 2015 ARE ABOUT 35%)  ##############
 
-## 00. PACKAGES NEEDED.
-## 01. Importing the files downloaded from UN COMTRADE
-## 02. Merging the files into one R  object.
-## 03. Subsetting the variables we are interested in.
-## 04. Creating two files from the orginal one containing, respectively, Import and Export in order to compare them.
-## 05. Merging the two dataframes.
+### 00. PACKAGES NEEDED.
+### 01. Importing the files downloaded from UN COMTRADE
+### 02. Merging the files into one R  object.
+### 03. Subsetting the variables we are interested in.
+### 04. Creating two files from the original one containing, respectively, Import and Export in order to compare them.
+### 05. Merging the two dataframes.
 
-## OPTION 01. KEEPING THE HS REFERENCE  
-## 06.a. Changing some variables' name for clarity.
-## 07.a. Setting the differences between Import and Export flows, per Reporting Country, Partner Country, Year, Item, etc.
+### OPTION 01. KEEPING THE HS REFERENCE  
+### 06.a. Changing some variables' name for clarity.
+### 07.a. Setting the differences between Import and Export flows, per Reporting Country, Partner Country, Year, Item, etc.
 
-## OPTION 02. ELIMINATING THE HS VERSION REFERENCE FROM THE COMMODITY CODES. GO BACK AT POINT 05. AND RUN THIS.
-## H0, H1, H2, H3, H4.
-## 06.b. Changing some variables' name for clarity purposes.
-## 07.b. Deleting useless variables
-## 08.b. Setting the differences between Import and Export flows, per Reporting Country, Partner Country, Year, Item, etc.
-
-
+### OPTION 02. ELIMINATING THE HS VERSION REFERENCE FROM THE COMMODITY CODES. GO BACK AT POINT 05. AND RUN THIS.
+### H0, H1, H2, H3, H4.
+### 06.b. Changing some variables' name for clarity purposes.
+### 07.b. Deleting useless variables
+### 08.b. Setting the differences between Import and Export flows, per Reporting Country, Partner Country, Year, Item, etc.
 
 
-############## P A R T II: A G R I C U L T U R A L      M A C H I N E R Y     M A P P I N G  ##################à
 
-## 00. Packages needed
-## 01. Country names on FAO's 'map.df' file (NOT TO BE RUN)
-## 02. Creating a mapping file containing data on Agricultural Machinery and a copy of the map.df file
-## 03. Changing Country names in Agricultural Machinery file (UN COMTRADE names) in order to render the two files mergeable  
-## 04. Creation of two files including the sum of Import and Export values (the variable could be changed) according to Reporter and Year.
-## 05. Changing the name of the variables in both files in order to render them mergeable.
 
-## OPTION 01: EXPORT
-## 06.a. Creating a fao_world copy in order to work easily keping the original file 'safe and sound'.
-## 07.a. Merging the two files (data & coordinates).
-## 08.a. Merging data and FAOSTATgis package.
-## 09.a. Preparation of the map.
-## 10.a. Adding a grid and refining both map colors and legenda. 
+##  P A R T II: A G R I C U L T U R A L      M A C H I N E R Y     M A P P I N G  
 
-## OPTION 2: IMPORT
-## 06.b. Creating a fao_world copy in order to work easily keping the original file 'safe and sound'.
-## 07.b. Merging the two files (data & coordinates).
-## 08.b. Merging data and FAOSTATgis package.
-## 09.b. Preparation of the map.
-## 10.b. Adding a grid and refining both map colors and legenda. 
+### 00. Packages needed
+### 01. Country names on FAO's 'map.df' file (NOT TO BE RUN)
+### 02. Creating a mapping file containing data on Agricultural Machinery and a copy of the map.df file
+### 03. Changing Country names in Agricultural Machinery file (UN COMTRADE names) in order to render the two files mergeable  
+### 04. Creation of two files including the sum of Import and Export values (the variable could be changed) according to Reporter and Year.
+### 05. Changing the name of the variables in both files in order to render them mergeable.
+
+### OPTION 01: EXPORT
+### 06.a. Creating a fao_world copy in order to work easily keping the original file 'safe and sound'.
+### 07.a. Merging the two files (data & coordinates).
+### 08.a. Merging data and FAOSTATgis package.
+### 09.a. Preparation of the map.
+### 10.a. Adding a grid and refining both map colors and legenda. 
+
+### OPTION 2: IMPORT
+### 06.b. Creating a fao_world copy in order to work easily keping the original file 'safe and sound'.
+### 07.b. Merging the two files (data & coordinates).
+### 08.b. Merging data and FAOSTATgis package.
+### 09.b. Preparation of the map.
+### 10.b. Adding a grid and refining both map colors and legenda. 
 
 
 
 
 ## APPENDIX SECTION:
 
-## SUBTOTALS FORMULA
-## COMPARISON DIFFERENCES
-## IMPORT COMPARISON
-## EXPORT COMPARISON
-## PLOTTING THE SUBTOTALS FILES
+### SUBTOTALS FORMULA
+### COMPARISON DIFFERENCES
+### IMPORT COMPARISON
+### EXPORT COMPARISON
+### PLOTTING THE SUBTOTALS FILES
 
 
 
 
 
-################################ P A R T  I: AGRICULTURAL MACHINERY 07 MARCH 2016 (YET, COMTRADE DATA FOIR 2015 ARE ABOUT 35%) ######################
+## P A R T  I: AGRICULTURAL MACHINERY 07 MARCH 2016 (YET, COMTRADE DATA FOR 2015 ARE ABOUT 35%) 
 
-****************************************************************************************************************************
-  ****************************************************************************************************************************
-  ****************************************************************************************************************************  
-  
-  ## 00. PACKAGES NEEDED.
-  install.packages("dplyr")
+### 00. PACKAGES NEEDED.
+install.packages("dplyr")
 library(dplyr)
 install.packages("reshape2")
 library(reshape2)
@@ -84,7 +80,7 @@ library(plyr)
 
 
 
-## 01. Importing the files downloaded from UN COMTRADE
+### 01. Importing the files downloaded from UN COMTRADE
 Machinery01 <- read.csv("/home/ileeo/Scrivania/Machinery/2016.1/AM_1988_1990_21March2016.csv", header=T, na.strings="NA", stringsAsFactors = F)
 Machinery02 <- read.csv("/home/ileeo/Scrivania/Machinery/2016.1/AM_1991_1992_21March2016.csv", header=T, na.strings="NA", stringsAsFactors = F)
 Machinery03 <- read.csv("/home/ileeo/Scrivania/Machinery/2016.1/AM_1993_1994_21March2016.csv", header=T, na.strings="NA", stringsAsFactors = F)
@@ -106,7 +102,7 @@ Machinery18 <- read.csv("/home/ileeo/Scrivania/Machinery/2016.1/AM_2010_21March2
 
 
 
-## 02. Merging the files into one R  object.
+### 02. Merging the files into one R  object.
 AgriculturalMachinery <- Reduce(function(...) merge(..., all=TRUE), list(
   Machinery01, Machinery02, Machinery03, Machinery04, 
   Machinery05, Machinery06, Machinery07, Machinery08, 
@@ -116,41 +112,36 @@ AgriculturalMachinery <- Reduce(function(...) merge(..., all=TRUE), list(
 
 
 
-## 03. Subsetting the variables we are interested in.
+### 03. Subsetting the variables we are interested in.
 AgriculturalMachinerySub <- AgriculturalMachinery[, c("Commodity.Code", "Commodity.Description", "Period", "Trade.Value", "Trade.Flow", "Reporter", "Partner")]
 
 
 
-## 04. Creating two files from the orginal one containing, respectively, Import and Export in order to compare them.
+### 04. Creating two files from the orginal one containing, respectively, Import and Export in order to compare them.
 AMImport <-subset(AgriculturalMachinerySub, Trade.Flow=="Import")
 AMExport <-subset(AgriculturalMachinerySub, Trade.Flow=="Export")                 
 
 
 
-## 05. Merging the two dataframes.
+### 05. Merging the two dataframes.
 AMComp <- merge(AMImport, AMExport, by=c("Commodity.Code", "Commodity.Description", "Period", "Reporter", "Partner"), all=T)
 AMComp <- AMComp[!AMComp$Partner=="World", ]     # Deleting 'World'  from partners, in order to avoid double countings.
 
+ ## OPTION 01. KEEPING THE HS REFERENCE  
 
-############################################# OPTION 01. KEEPING THE HS REFERENCE  ############################.
-
-## 06.a. Changing some variables' name for clarity.
+### 06.a. Changing some variables' name for clarity.
 setnames(AMComp, "Trade.Value.x", "Value.Import")
 setnames(AMComp, "Trade.Flow.x", "Trade.Import")
 setnames(AMComp, "Trade.Value.y", "Value.Export")
 setnames(AMComp, "Trade.Flow.y", "Trade.Export")
 
 
-## 07.a. Setting the differences between Import and Export flows, per Reporting Country, Partner Country, Year, Item, etc.
+### 07.a. Setting the differences between Import and Export flows, per Reporting Country, Partner Country, Year, Item, etc.
 AMComp_NV <- mutate(AMComp,Trade.Difference = Value.Export-Value.Import) 
-*****************************************************************************************************************************
-  *****************************************************************************************************************************
-  *****************************************************************************************************************************  
-  
-  ####################### OPTION 02. ELIMINATING THE HS VERSION REFERENCE FROM THE COMMODITY CODES. GO BACK AT POINT 05. AND RUN THIS #########
+******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************  
+##  OPTION 02. ELIMINATING THE HS VERSION REFERENCE FROM THE COMMODITY CODES. GO BACK AT POINT 05. AND RUN THIS 
 
-############################################################################# H0
-
+#### H0
 AMComp$Commodity.Code <- mapvalues(AMComp$Commodity.Code, from=c(
   "H0-843210",  
   "H0-843340", 
@@ -209,8 +200,7 @@ AMComp$Commodity.Code <- mapvalues(AMComp$Commodity.Code, from=c(
 
 
 
-#################################################################### H1
-
+#### H1
 AMComp$Commodity.Code <- mapvalues(AMComp$Commodity.Code, from=c("H1-843210",  
                                                                  "H1-843340", 
                                                                  "H1-843610",
@@ -269,8 +259,7 @@ AMComp$Commodity.Code <- mapvalues(AMComp$Commodity.Code, from=c("H1-843210",
 
 
 
-########################################################## H2
-
+#### H2
 AMComp$Commodity.Code <- mapvalues(AMComp$Commodity.Code, from=c("H2-843210",  
                                                                  "H2-843340", 
                                                                  "H2-843610",
@@ -327,8 +316,7 @@ AMComp$Commodity.Code <- mapvalues(AMComp$Commodity.Code, from=c("H2-843210",
                                         "870190"))
 
 
-############################################################# H3
-
+#### H3
 AMComp$Commodity.Code <- mapvalues(AMComp$Commodity.Code, from=c("H3-843210",  
                                                                  "H3-843340", 
                                                                  "H3-843610",
@@ -386,9 +374,7 @@ AMComp$Commodity.Code <- mapvalues(AMComp$Commodity.Code, from=c("H3-843210",
 
 
 
-##################################################### H4
-
-
+#### H4
 AMComp$Commodity.Code <- mapvalues(AMComp$Commodity.Code, from=c(
   "H4-843210",  
   "H4-843340", 
@@ -445,17 +431,17 @@ AMComp$Commodity.Code <- mapvalues(AMComp$Commodity.Code, from=c(
        "843590",  
        "870190"))
 
-## 06.b. Changing some variables' name for clarity purposes.
+### 06.b. Changing some variables' name for clarity purposes.
 setnames(AMComp, "Trade.Value.x", "Value.Import")
 setnames(AMComp, "Trade.Flow.x", "Trade.Import")
 setnames(AMComp, "Trade.Value.y", "Value.Export")
 setnames(AMComp, "Trade.Flow.y", "Trade.Export")
 
-## 07.b. Deleting useless variables
+### 07.b. Deleting useless variables
 AMComp$Trade.Import <- NULL
 AMComp$Trade.Export <- NULL
 
-## 08.b. Setting the differences between Import and Export flows, per Reporting Country, Partner Country, Year, Item, etc.
+### 08.b. Setting the differences between Import and Export flows, per Reporting Country, Partner Country, Year, Item, etc.
 AMComp_NV <- mutate(AMComp,Trade.Difference = Value.Export-Value.Import) 
 
 
@@ -468,10 +454,9 @@ View(AMComp_NV)
 
 
 
-##################### P A R T II: A G R I C U L T U R A L      M A C H I N E R Y     M A P P I N G ################
+## P A R T II: A G R I C U L T U R A L      M A C H I N E R Y     M A P P I N G
 
-
-## 00. Packages needed #######################################
+### 00. Packages needed 
 library(rgdal)
 library(rgeos)
 library(maptools)
@@ -498,7 +483,7 @@ library(ggplot2)
 
 
 
-## 01. Country names on FAO's 'map.df' file (NOT TO BE RUN)
+### 01. Country names on FAO's 'map.df' file (NOT TO BE RUN)
 "Afghanistan"                                  
 "Aksai Chin"                                   
 "Albania"                                     
@@ -689,13 +674,13 @@ library(ggplot2)
 
 
 
-## 02. Creating a mapping file containing data on Agricultural Machinery and a copy of the map.df file
+### 02. Creating a mapping file containing data on Agricultural Machinery and a copy of the map.df file
 AMmapping <- AMComp_NV
 mapCoordinates.df <- map.df
 
 
 
-## 03. Changing Country names in Agricultural Machinery file (UN COMTRADE names) in order to render the two files mergeable  
+### 03. Changing Country names in Agricultural Machinery file (UN COMTRADE names) in order to render the two files mergeable  
 AMmapping$Reporter <- mapvalues(AMmapping$Reporter, from=c("Bosnia Herzegovina",               
                                                            "Côte d'Ivoire",
                                                            "Czech Rep.",
@@ -747,14 +732,14 @@ AMmapping$Partner <- mapvalues(AMmapping$Partner, from=c("Bosnia Herzegovina",
 
 
 
-## 04. Creation of two files including the sum of Import and Export values (the variable could be changed) according to Reporter and Year.
+### 04. Creation of two files including the sum of Import and Export values (the variable could be changed) according to Reporter and Year.
 AMmapping_Imp <- aggregate(data=AMmapping, Value.Import ~ Reporter + Period, FUN=sum)    
 AMmapping_Exp <- aggregate(data=AMmapping, Value.Export ~ Reporter + Period, FUN=sum)
 
 
 
 
-## 05. Changing the name of the variables in both files in order to render them mergeable.
+### 05. Changing the name of the variables in both files in order to render them mergeable.
 
 setnames(AMmapping_Imp, "Period", "Year")
 setnames(AMmapping_Exp, "Period", "Year")
@@ -765,19 +750,19 @@ setnames(AMmapping_Exp, "Reporter", "ADM0_NAME")
 setnames(mapCoordinates.df, "Year_NA", "Year2014")
 
 
-############################################# OPTION 01: EXPORT ##################################################################
+### OPTION 01: EXPORT 
 
-## 06.a. Creating a fao_world copy in order to work easily keping the original file 'safe and sound'.
+### 06.a. Creating a fao_world copy in order to work easily keping the original file 'safe and sound'.
 fao_world_AgrMach_Exp <- fao_world
 
 
 
-## 07.a. Merging the two files (data & coordinates).
+### 07.a. Merging the two files (data & coordinates).
 MappingMachinery_Exp <- merge(AMmapping_Exp, fao_world_AgrMach_Exp, by="ADM0_NAME", all=T)  
 
 
 
-## 08.a. Merging data and FAOSTATgis package.
+### 08.a. Merging data and FAOSTATgis package.
 fao_world_AgrMach_Exp <- spTransform(fao_world_AgrMach_Exp, CRS("+proj=robin"))                               ## Assigning coordinates reference system (CRS)
 
 fao_world_AgrMach_Exp$id <- rownames(fao_world_AgrMach_Exp@data)                                              ## Assigning row names.
@@ -825,7 +810,7 @@ MappingDataset_Exp <- dcast(MappingDataset_Exp, ADM0_NAME    +
 
 
 
-## 09.a. Preparation of the map.
+### 09.a. Preparation of the map.
 p <- ggplot(data=MappingDataset_Exp, aes(long,lat,group=group))                                                                 
 
 p <- p + geom_polygon(aes(fill = Year2014),colour="white",size=.1)
@@ -847,20 +832,25 @@ p
 
 
 
-## 10.a. Adding a grid and refining both map colors and legenda. 
+### 10.a. Adding a grid and refining both map colors and legenda. 
 
 library(scales)
 library(grid)
-# Graticule
-grat_robin <- spTransform(graticule, CRS("+proj=robin"))                                                  # Reprojecting graticule
+
+##### Graticule
+grat_robin <- spTransform(graticule, CRS("+proj=robin"))  
+
+##### Reprojecting graticule
 grat_df_robin <- fortify(grat_robin)
+p <- p + geom_path(data = grat_df_robin, aes(long, lat, group = group, fill = NULL),                                 
 
-
-p <- p + geom_path(data = grat_df_robin, aes(long, lat, group = group, fill = NULL),                     # Outlook of the grid. 
-                   linetype = "solid", color = "Dim Grey", size = .5)
+##### Outlook of the grid. 
+linetype = "solid", color = "Dim Grey", size = .5)
 p <- p + geom_polygon(data = MappingDataset_Exp, aes(long,lat),fill=NA,colour="white",size = .7)
 p <- p + geom_polygon(aes(fill = Year2014),colour="white",size=.2)
-p <- p + scale_fill_gradient(values=c("Dim Grey","#edf8fb","#b2e2e2","#66c2a4","#2ca25f","#006d2c"))     # Legenda settings.  
+p <- p + scale_fill_gradient(values=c("Dim Grey","#edf8fb","#b2e2e2","#66c2a4","#2ca25f","#006d2c"))     
+
+##### Legenda settings.  
 p <- p + theme(legend.position = c(0.05,0.05), 
                legend.justification=c(0,0),
                legend.key.size=unit(6,'mm'),
@@ -884,34 +874,38 @@ p
 
 
 
-############################################# OPTION 02: IMPORT ##################################################
+### OPTION 02: IMPORT 
 
-
-## 06.b. Creating a fao_world copy in order to work easily keping the original file 'safe and sound'.
+### 06.b. Creating a fao_world copy in order to work easily keping the original file 'safe and sound'.
 fao_world_AgrMach_Imp <- fao_world
 
 
-
-## 07.b. Merging then two files (data & coordinates).
+### 07.b. Merging then two files (data & coordinates).
 MappingMachinery_Imp <- merge(AMmapping_Imp, fao_world_AgrMach_Imp, by="ADM0_NAME", all=T)  
 
 
 
-## 08.b. Merging data and FAOSTATgis package.
-fao_world_AgrMach_Imp <- spTransform(fao_world_AgrMach_Imp, CRS("+proj=robin"))                               ## Assigning coordinates reference system (CRS)
+### 08.b. Merging data and FAOSTATgis package.
+fao_world_AgrMach_Imp <- spTransform(fao_world_AgrMach_Imp, CRS("+proj=robin"))                               
 
-fao_world_AgrMach_Imp$id <- rownames(fao_world_AgrMach_Imp@data)                                              ## Assigning row names.
+##### Assigning coordinates reference system (CRS)
+fao_world_AgrMach_Imp$id <- rownames(fao_world_AgrMach_Imp@data)                                              
 
-map.points_Imp <- fortify(fao_world_AgrMach_Imp, region="id")                                                 ## Fortifying. 
+##### Assigning row names.
+map.points_Imp <- fortify(fao_world_AgrMach_Imp, region="id")                                                 
 
-fao_world_AgrMach_Imp.df <- merge(map.points_Imp, fao_world_AgrMach_Imp, by = "id")                               ## Merging. 
 
-MappingMachinery_Imp <- subset(MappingMachinery_Imp, select=c(ADM0_NAME, Year, Value.Import))                 ## Subseting variables we are interested in.
+##### Fortifying. 
+fao_world_AgrMach_Imp.df <- merge(map.points_Imp, fao_world_AgrMach_Imp, by = "id")                               
 
+
+##### Merging. 
+MappingMachinery_Imp <- subset(MappingMachinery_Imp, select=c(ADM0_NAME, Year, Value.Import))                
+
+
+##### Subseting variables we are interested in.
 MappingMachinery_Imp$Year <- paste0("Year", MappingMachinery_Imp$Year)
-
 MappingDataset_Imp <- merge(fao_world_AgrMach_Imp.df, MappingMachinery_Imp, by="ADM0_NAME", all.x=T)
-
 MappingDataset_Imp <- dcast(MappingDataset_Imp, ADM0_NAME    +
                               id           +
                               long         +
@@ -943,28 +937,34 @@ MappingDataset_Imp <- dcast(MappingDataset_Imp, ADM0_NAME    +
 
 
 
-## 09.b. Preparation of the map.
+### 09.b. Preparation of the map.
 p <- ggplot(data=MappingDataset_Imp, aes(long,lat,group=group))                                                                 
 
 p <- p + geom_polygon(aes(fill = Year2014),colour="white",size=.1)
 
-p <- p + xlab("Longitude")                                                                               # Assigning names to x and y axes (optional)                                                                                            
+p <- p + xlab("Longitude")                                                                               
+
+
+##### Assigning names to x and y axes (optional)                                                                                            
 p <- p + ylab("Latitude")
 
 
-space <- function(x, ...) {                                                                              # Formatting number with '000  separator.
-  format(x, ..., big.mark = ",", scientific = FALSE, trim = TRUE)
+
+###### Formatting number with '000  separator.
+space <- function(x, ...) {                                                                              
+format(x, ..., big.mark = ",", scientific = FALSE, trim = TRUE)
 }
 
 
-p <- p + scale_fill_gradient(low = "white" , high='#FF0000',                                             # Assigning map colour and interval  breaks=seq(minimum value, maximum value, breaks)         
+##### Assigning map colour and interval  breaks=seq(minimum value, maximum value, breaks)         
+p <- p + scale_fill_gradient(low = "white" , high='#FF0000',                                             
                              labels = space, limits=c(0, 9000000000), breaks=seq(0, 90000000000, 1800000000))
 
 
 p
 
 
-## 10.b. Adding a grid and refining both map colors and legenda. 
+### 10.b. Adding a grid and refining both map colors and legenda. 
 
 library(scales)
 library(grid)
@@ -973,11 +973,15 @@ grat_robin <- spTransform(graticule, CRS("+proj=robin"))                        
 grat_df_robin <- fortify(grat_robin)
 
 
-p <- p + geom_path(data = grat_df_robin, aes(long, lat, group = group, fill = NULL),                     # Outlook of the grid. 
+##### Outlook of the grid. 
+p <- p + geom_path(data = grat_df_robin, aes(long, lat, group = group, fill = NULL),                     
                    linetype = "solid", color = "Dim Grey", size = .5)
 p <- p + geom_polygon(data = MappingDataset_Imp, aes(long,lat),fill=NA,colour="white",size = .7)
 p <- p + geom_polygon(aes(fill = Year2014),colour="white",size=.2)
-p <- p + scale_fill_gradient(values=c("Dim Grey","#edf8fb","#b2e2e2","#66c2a4","#2ca25f","#006d2c"))     # Legenda settings.  
+p <- p + scale_fill_gradient(values=c("Dim Grey","#edf8fb","#b2e2e2","#66c2a4","#2ca25f","#006d2c"))     
+
+
+##### Legenda settings.  
 p <- p + theme(legend.position = c(0.05,0.05), 
                legend.justification=c(0,0),
                legend.key.size=unit(6,'mm'),
@@ -1008,9 +1012,9 @@ p
 
 
 
-################################################ A P P E N D I X  S E C T I O N #############################
+## A P P E N D I X  S E C T I O N 
 
-##########################################################à SUBTOTALS FORMULA #################################
+## SUBTOTALS FORMULA #################################
 AMSubtot <- aggregate(cbind(Value.Import, Value.Export) ~ Reporter + Period, data=AMComp_NV, FUN=sum, na.rm=T)
 
 
@@ -1023,7 +1027,7 @@ write.table(AMComp_NV, file="AgriculturalMachinery_Extended.csv", sep=",")
 write.table(AMSubtotDiff, file="AgriculturalMachinery_Subtotals.csv", sep=",")
 
 **********************************************************************************************************************
-  ################################### COMPARISON DIFFERENCES #######################################################
+## COMPARISON DIFFERENCES 
 
 AMSubtotReporter <- AMSubtotDiff
 setnames(AMSubtotReporter, "Difference", "Difference.Reporter")
@@ -1043,8 +1047,8 @@ AMDifferencesComparison <- mutate(AMDifferencesComparison,
 
 
 
-################################################## IMPORT COMPARISON #########################################  
 
+## IMPORT COMPARISON 
 
 AMImportSubtotReporter <- AMSubtotDiff
 setnames(AMImportSubtotReporter, "Value.Import", "Value.Import.Reporter")
@@ -1065,7 +1069,7 @@ AMImportComparison <- mutate(AMImportComparison,
 write.table(AMImportComparison, file="AM_Import.csv", sep=",")
 
 
-############################################ EXPORT COMPARISON ################################################
+## EXPORT COMPARISON 
 
 AMExportSubtotReporter <- AMSubtotDiff
 setnames(AMExportSubtotReporter, "Value.Export", "Value.Export.Reporter")
@@ -1094,13 +1098,11 @@ plot.2 <- plot.2 + geom_point()
 plot.2 <- plot.2 + geom_smooth()
 plot.2
 
-
-
 write.table(AMExportComparison, file="AM_Export.csv", sep=",")
-######################################################################################################################
 
-################################################# PLOTTING THE SUBTOTALS FILES #####################################
 
+
+## PLOTTING THE SUBTOTALS FILES 
 
 subset(AMExportComparison, "Reporter")
 
@@ -1150,13 +1152,12 @@ qplot(Period, Value.Export.Partner, data = AMImportForPlot, alpha = I(1/100)) + 
 
 qplot(Period, Value.Export.Partner, data = AMImportForPlot, log="xy", alpha = I(1/100)) + facet_grid(. ~ region2)
 
-## qplot(cty, hwy, data = mpg2) + facet_grid(. ~ .)
-## qplot(cty, hwy, data = mpg2) + facet_grid(. ~ cyl)
+qplot(cty, hwy, data = mpg2) + facet_grid(. ~ .)
+qplot(cty, hwy, data = mpg2) + facet_grid(. ~ cyl)
 
 
-* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
-    
-  ## Plotting EXPORTS
+ 
+## Plotting EXPORTS
   
   AMExportComparison$Reporter <- mapvalues(AMExportComparison$Reporter, from=c("Bosnia Herzegovina",               
                                                                                "Côte d'Ivoire",
@@ -1197,7 +1198,9 @@ qplot(Period, Value.Import.Partner, data = AMExportForPlot, alpha = I(1/100)) + 
 qplot(Period, Value.Import.Partner, data = AMExportForPlot, log="xy", alpha = I(1/100)) + facet_grid(. ~ region2)
 
 
-**********************************************************************************************************************
+
+
+
   
 install.packages("ggplot2")
 library(ggplot2)

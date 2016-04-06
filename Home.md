@@ -1004,7 +1004,7 @@ p
 
 
 
-
+file:///home/ileeo/Scrivania/Rplot_AgrMach_Exp_2014.png 
 
 
 
